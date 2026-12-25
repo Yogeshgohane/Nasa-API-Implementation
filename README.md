@@ -156,6 +156,27 @@ Configured by `nasaSqlScripts/01.sql`:
 
 ---
 
+## ☁️ Free Cloud Deployment (Render + TiDB Cloud — \$0, No Credit Card)
+
+This project is pre-configured with [`Dockerfile`](Dockerfile), [`render.yaml`](render.yaml), [`application-prod.properties`](src/main/resources/application-prod.properties), and automatic database seeding (`src/main/resources/db/schema.sql` & `data.sql`).
+
+### Why Render + TiDB Cloud instead of Vercel?
+Vercel only supports static sites and short-lived serverless functions, so it cannot run a stateful **Spring Boot 3 + Tomcat + Thymeleaf + JDBC** application with a MySQL database. **Render (Free Docker Web Service)** + **TiDB Cloud Starter (Free MySQL-compatible Serverless DB)** both require **no credit card** and give you one shareable HTTPS URL.
+
+### Quick Deploy Steps
+1. **Create a free MySQL database on [TiDB Cloud](https://tidbcloud.com/):**
+   - Sign in → Create Cluster → Choose **Starter (Free)** → click **Connect** → copy your Host, Port (`4000`), Username, Password, and Database name (`test` or `nasa-db`).
+2. **Deploy the app on [Render](https://render.com/):**
+   - Sign in with GitHub → **New** → **Blueprint** (or **Web Service**) → select **`Yogeshgohane/Nasa-API-Implementation`**.
+   - Render auto-detects `render.yaml` and `Dockerfile`. Set these 3 environment variables:
+     - `SPRING_DATASOURCE_URL` = `jdbc:mysql://<TIDB_HOST>:4000/<DB_NAME>?sslMode=VERIFY_IDENTITY`
+     - `SPRING_DATASOURCE_USERNAME` = `<TIDB_USERNAME>`
+     - `SPRING_DATASOURCE_PASSWORD` = `<TIDB_PASSWORD>`
+   - Click **Apply / Create Web Service**. On first boot, tables and demo users (`admin`/`123`, `guest`/`guest`) are created automatically!
+   - *(Note: Render's free tier sleeps after 15 minutes of inactivity; the first visit takes ~50–90 seconds to wake up.)*
+
+---
+
 ## 👤 Author
 
 **Yogesh Gohane**

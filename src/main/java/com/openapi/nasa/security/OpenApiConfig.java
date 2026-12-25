@@ -28,12 +28,12 @@ import io.swagger.v3.oas.annotations.servers.Server;
         ),
         servers = {
                 @Server(
-                        description = "Local ENV",
-                        url = "http://localhost:5000"
+                        description = "Current Server",
+                        url = "/"
                 ),
                 @Server(
-                        description = "Prod ENV",
-                        url = "http://nasa-webapp-env.eba-bpm6gg2n.ap-south-1.elasticbeanstalk.com"
+                        description = "Local ENV",
+                        url = "http://localhost:5000"
                 )
         },
         security = {

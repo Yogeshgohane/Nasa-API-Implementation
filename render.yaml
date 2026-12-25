@@ -1,0 +1,21 @@
+# Render Blueprint for NASA API Implementation (100% Free Web Service - no credit card required)
+# Pair with a free MySQL-compatible TiDB Cloud Starter database (https://tidbcloud.com/).
+services:
+  - type: web
+    name: nasa-api-implementation
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /show-login-page
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: NASA_API_KEY
+        value: DEMO_KEY
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
