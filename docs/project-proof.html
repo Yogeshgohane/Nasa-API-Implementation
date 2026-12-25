@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NASA API Implementation - Project Proof Report</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    font-size: 11pt;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0b1120 0%, #172554 55%, #7c2d12 100%);
+    color: #f8fafc;
+    padding: 36px 32px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+  .cover h1 { margin: 0 0 8px 0; font-size: 26pt; letter-spacing: 0.3px; }
+  .cover .subtitle { font-size: 13pt; color: #cbd5e1; margin-bottom: 18px; }
+  .meta-grid {
+    display: table;
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    padding-top: 12px;
+    font-size: 10pt;
+  }
+  .meta-cell { display: table-cell; width: 33.3%; vertical-align: top; }
+  .meta-label { color: #fbbf24; font-weight: 700; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.8px; }
+  .badges { margin-top: 14px; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #f8fafc;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    margin: 2px 4px 2px 0;
+  }
+  h2 {
+    color: #0f172a;
+    border-bottom: 2px solid #ea580c;
+    padding-bottom: 4px;
+    margin: 22px 0 10px 0;
+    font-size: 14.5pt;
+  }
+  h3 { color: #1e3a8a; margin: 14px 0 6px 0; font-size: 11.5pt; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #0f172a; color: #f8fafc; font-weight: 600; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .ok { color: #15803d; font-weight: 700; }
+  .card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px 0 16px 0;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .card img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    background: #0f172a;
+    display: block;
+  }
+  .caption {
+    margin-top: 6px;
+    font-size: 9pt;
+    color: #475569;
+  }
+  .caption strong { color: #0f172a; }
+  .two-col {
+    display: table;
+    width: 100%;
+    border-spacing: 10px 0;
+    margin: 0 -10px;
+  }
+  .col { display: table-cell; width: 50%; vertical-align: top; }
+  .page-break { page-break-before: always; }
+  .highlight-box {
+    background: #fff7ed;
+    border-left: 4px solid #ea580c;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-size: 9.8pt;
+  }
+  code {
+    background: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 8.8pt;
+  }
+  footer {
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8.8pt;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>NASA API Implementation</h1>
+  <div class="subtitle">Full-Stack Spring Boot 3 Web Application &mdash; Live Project Proof Report</div>
+  <div class="meta-grid">
+    <div class="meta-cell">
+      <div class="meta-label">Developer</div>
+      <div>Yogesh Gohane</div>
+      <div>github.com/Yogeshgohane</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-label">Email</div>
+      <div>yogeshgohane2021@gmail.com</div>
+      <div>Local Server: http://localhost:5000</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-label">Report Date</div>
+      <div>December 26, 2026</div>
+      <div>Database: MySQL 8 (nasa-db)</div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">Spring Boot 3.2.1</span>
+    <span class="badge">Java 17 / 20</span>
+    <span class="badge">Spring Security + JWT</span>
+    <span class="badge">MySQL 8 + JPA</span>
+    <span class="badge">Thymeleaf + Bootstrap</span>
+    <span class="badge">OpenAPI / Swagger UI</span>
+  </div>
+</div>
+
+<h2>1. Project Overview</h2>
+<p>
+  <strong>NASA API Implementation</strong> is a full-stack web application built with Spring Boot 3, Spring Security (Form Login + HTTP Basic + JWT/OAuth2 Resource Server), MySQL 8, JPA/Hibernate, Thymeleaf, and OpenAPI/Swagger UI. Users can log in securely, browse NASA's live <strong>Astronomy Picture of the Day (APOD)</strong>, search <strong>Mars Rover Photos</strong> by rover, camera, and Earth date, manage saved APOD entries from an admin directory, and explore REST APIs via Swagger UI.
+</p>
+
+<h2>2. Key Fixes Completed</h2>
+<table>
+  <tr><th style="width:28%;">Issue</th><th>Fix Applied</th></tr>
+  <tr>
+    <td><strong>Login Redirect Loop</strong></td>
+    <td>Added <code>@GetMapping("/")</code> redirect to <code>/nasa/home-page</code>, configured <code>defaultSuccessUrl("/nasa/home-page", true)</code>, and removed the auto-submit JS script from <code>custom-login-2.html</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Legacy APOD API (503 Error)</strong></td>
+    <td>Updated <code>NasaApiServiceImpl</code> to fetch from NASA's current official endpoint <code>science.nasa.gov/wp-json/wp/v2/apod-basic</code>, stripping HTML tags/entities and truncating fields to fit MySQL columns.</td>
+  </tr>
+  <tr>
+    <td><strong>Retired Mars Rover API (404)</strong></td>
+    <td>Switched Mars Rover calls in both <code>NasaApiServiceImpl</code> and <code>NasaMvcController</code> to <code>rovers.nebulum.one/api/v1/rovers/</code> with prefix-based camera matching (<code>FHAZ_LEFT_B</code>, <code>FHAZ_RIGHT_B</code>, etc.) and added a no-arg constructor to <code>MarsRoverCamera</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Shared Static Flag &amp; OpenAPI</strong></td>
+    <td>Replaced the mutable <code>static boolean flag</code> in <code>NasaApiController</code> with stateless <code>isValidRoverCamera()</code> and removed the trailing space in <code>OpenApiConfig</code>'s <code>bearerAuth</code> requirement.</td>
+  </tr>
+</table>
+
+<h2>3. Live Verification Summary</h2>
+<table>
+  <tr><th>Endpoint / Page</th><th>Method</th><th>Role</th><th>Verified Result</th></tr>
+  <tr><td><code>/</code> (Browser)</td><td>GET</td><td>Public</td><td class="ok">302 &rarr; /show-login-page</td></tr>
+  <tr><td><code>/authenticateTheUser</code></td><td>POST</td><td>admin / 123</td><td class="ok">302 &rarr; /nasa/home-page</td></tr>
+  <tr><td><code>/authenticateTheUser</code></td><td>POST</td><td>guest / guest</td><td class="ok">302 &rarr; /nasa/home-page</td></tr>
+  <tr><td><code>/nasa/home-page</code></td><td>GET</td><td>EMPLOYEE</td><td class="ok">200 OK (Dashboard rendered)</td></tr>
+  <tr><td><code>/nasa/mars-apod</code></td><td>GET</td><td>EMPLOYEE</td><td class="ok">200 OK (Live APOD loaded)</td></tr>
+  <tr><td><code>/nasa/mars-rover</code></td><td>GET</td><td>EMPLOYEE</td><td class="ok">200 OK (Rover form loaded)</td></tr>
+  <tr><td><code>/nasa/show-photos</code></td><td>POST</td><td>EMPLOYEE</td><td class="ok">200 OK (2 Curiosity Mars photos)</td></tr>
+  <tr><td><code>/nasa/list-apods</code></td><td>GET</td><td>ADMIN</td><td class="ok">200 OK (Admin Directory; guest denied)</td></tr>
+  <tr><td><code>/swaggerdoc.html</code></td><td>GET</td><td>Public</td><td class="ok">302 &rarr; /swagger-ui/index.html (200 OK)</td></tr>
+  <tr><td><code>/api/apod</code></td><td>GET</td><td>EMPLOYEE</td><td class="ok">200 OK (JSON: Star Forming Region S106)</td></tr>
+  <tr><td><code>/api/rover/curiosity/2015-06-03/fhaz</code></td><td>GET</td><td>EMPLOYEE</td><td class="ok">200 OK (2 JPL Mars images)</td></tr>
+  <tr><td><code>/api/rover/curiosity/2015-06-03/invalidcam</code></td><td>GET</td><td>EMPLOYEE</td><td class="ok">404 Not Found (properly rejected)</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>Demo Credentials (configured in <code>nasa_members</code> / <code>nasa_roles</code>):</strong><br>
+  Admin: <code>admin</code> / <code>123</code> (<code>ROLE_EMPLOYEE</code>, <code>ROLE_MANAGER</code>, <code>ROLE_ADMIN</code>) &nbsp;|&nbsp;
+  Guest: <code>guest</code> / <code>guest</code> (<code>ROLE_EMPLOYEE</code>, <code>ROLE_MANAGER</code>)
+</div>
+
+<div class="page-break"></div>
+
+<h2>4. Live Proof Screenshots &mdash; Mars Rover (Proof on Mars)</h2>
+
+<div class="card">
+  <img src="../img/proof/06-mars-rover-results.png" alt="Mars Rover Results in App">
+  <div class="caption"><strong>Figure 1 &mdash; Live Mars Rover Results Page (<code>/nasa/show-photos</code>):</strong> Curiosity Rover, Earth Date <code>2015-06-03</code> (Sol <code>1004</code>), Front Hazard Avoidance Camera (<code>FHAZ</code>), rendering live NASA/JPL Mars surface imagery inside the Spring Boot application.</div>
+</div>
+
+<div class="card">
+  <img src="../img/proof/mars-curiosity-2015-06-03-fhaz.jpg" alt="Direct NASA JPL Curiosity Mars Photo">
+  <div class="caption"><strong>Figure 2 &mdash; NASA/JPL Curiosity Surface Photo Returned by API:</strong> Raw image <code>FRB_486615455EDR_F0481570FHAZ00323M_.JPG</code> from <code>mars.jpl.nasa.gov</code> (<code>FHAZ_RIGHT_B</code>, Sol <code>1004</code>, Earth Date <code>2015-06-03</code>) showing Martian rock strata, rover wheels, and wheel tracks.</div>
+</div>
+
+<div class="card">
+  <img src="../img/proof/05-mars-rover-form.png" alt="Mars Rover Search Form">
+  <div class="caption"><strong>Figure 3 &mdash; Mars Rover Search Form (<code>/nasa/mars-rover</code>):</strong> Selecting rover <code>Curiosity</code>, camera <code>fhaz</code>, and Earth Date <code>2015-06-03</code>.</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>5. Live Proof Screenshots &mdash; Authentication &amp; Home</h2>
+
+<div class="card">
+  <img src="../img/proof/01-login.png" alt="Login Page">
+  <div class="caption"><strong>Figure 4 &mdash; Custom Spring Security Login Page (<code>/show-login-page</code>):</strong> Mars video background with CSRF-protected form login (auto-submit loop removed).</div>
+</div>
+
+<div class="card">
+  <img src="../img/proof/02-home.png" alt="Home Page">
+  <div class="caption"><strong>Figure 5 &mdash; Home Dashboard (<code>/nasa/home-page</code>):</strong> Authenticated as <code>admin</code> with navigation to APOD, Mars Rover Photos, Admin Directory, and Swagger UI.</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>6. Live Proof Screenshots &mdash; NASA APOD</h2>
+
+<div class="card">
+  <img src="../img/proof/04-apod-image.png" alt="APOD Page Details">
+  <div class="caption"><strong>Figure 6 &mdash; Astronomy Picture Of The Day Page (<code>/nasa/mars-apod</code>):</strong> Displaying live cleaned text for <em>Star Forming Region S106: The Celestial Snow Angel</em> (<code>2026-12-25</code>).</div>
+</div>
+
+<div class="card">
+  <img src="../img/proof/nasa-apod-2026-12-25.jpg" alt="NASA APOD Image 2026-12-25">
+  <div class="caption"><strong>Figure 7 &mdash; Live NASA APOD Image (<code>2026-12-25</code>):</strong> <em>Star Forming Region S106: The Celestial Snow Angel</em> fetched from <code>assets.science.nasa.gov</code> via NASA's <code>apod-basic</code> API endpoint.</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>7. Live Proof Screenshots &mdash; Admin &amp; OpenAPI Documentation</h2>
+
+<div class="card">
+  <img src="../img/proof/07-admin-apods.png" alt="Admin APOD Directory">
+  <div class="caption"><strong>Figure 8 &mdash; Admin APOD Directory (<code>/nasa/list-apods</code>):</strong> Role-restricted CRUD management interface (<code>ROLE_ADMIN</code> only; guests receive a custom 403 Access Denied page).</div>
+</div>
+
+<div class="card">
+  <img src="../img/proof/08-swagger-ui.png" alt="Swagger UI">
+  <div class="caption"><strong>Figure 9 &mdash; OpenAPI 3.0 / Swagger UI (<code>/swaggerdoc.html</code>):</strong> Interactive REST API documentation with JWT Bearer authentication configured for <code>http://localhost:5000</code>.</div>
+</div>
+
+<footer>
+  NASA API Implementation &mdash; Project Proof Report &bull; Yogesh Gohane (<code>github.com/Yogeshgohane</code>) &bull; Generated December 26, 2026
+</footer>
+
+</body>
+</html>

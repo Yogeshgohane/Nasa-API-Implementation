@@ -1,0 +1,16 @@
+# NASA Open API Key (get a free key at https://api.nasa.gov/)
+nasa.api.key=YOUR_NASA_API_KEY
+
+# MySQL datasource for nasa-db
+spring.datasource.url=jdbc:mysql://localhost:3306/nasa-db
+spring.datasource.username=root
+spring.datasource.password=YOUR_MYSQL_PASSWORD
+spring.jpa.hibernate.ddl-auto=update
+
+# Swagger UI path
+springdoc.swagger-ui.path=/swaggerdoc.html
+
+logging.level.org.springframework.security.web.session.HttpSessionEventPublisher=DEBUG
+
+# Server port
+server.port=5000
